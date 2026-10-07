@@ -105,7 +105,6 @@ struct CircularSliderCV: View {
                        percentage: $sliderValue,
                        selectedColor: color,
                        sliderOnEnd: { val in
-            print("log0001 slider did end with \(val)")
         })
         .frame(width: 150, height: 150, alignment: .center)
     }

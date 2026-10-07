@@ -18,7 +18,6 @@ public class ToolboxViewModel: ObservableObject {
     
     /* API */
     public func updateLoad(_ container: Container, update: (inout [Tool]) -> Void) {
-        print("log0222 updateload called for \(container)")
         var tools: [Tool]
         /// Get
         switch container {
@@ -75,12 +74,10 @@ public class ToolboxViewModel: ObservableObject {
         sliderPercentage = selectedTool.toolWidthPercentage ?? 50
         
         /// Notify Delegate
-        print("log0941- selectTool Called")
         delegate?.toolSelectionDidChange(to: selectedTool)
     }
     
     func userDidTap(_ container: Container, slot: Int) {
-        print("log0225 userDidTap \(container) - \(slot)")
         var tappedTool: Tool?
         /// Loop update, Deselect other
         switch container {
@@ -106,7 +103,6 @@ public class ToolboxViewModel: ObservableObject {
                 if toolHandler.writingTools.contains(where: { $0.slot == selectedTool.slot }) { return .writingTools }
                 return .mainTools
             }()
-            print("log0225 will update \(writingContainer) - with \(selectedTool.slot) ")
             updateLoad(writingContainer) { tool in
                 for i in tool.indices {
                     if tool[i].slot == selectedTool.slot {
@@ -177,11 +173,9 @@ public class ToolboxViewModel: ObservableObject {
     }
     private let colorDebouncer = DDebouncer(delay: 0.1)
     public func userDidChangeColor(_ newColor: Color) {
-        print("log0223 user did change color to ")
         colorDebouncer.debounce { [weak self] in
             guard let self else { return }
             if let selectedColor = self.colorHandler.colorWedges.first(where: { $0.isSelected }) {
-                print("log0223 selected color tool is \(selectedColor.slot)")
                 let uiColor = UIColor(newColor)
                 let hex = uiColor.hexWithAlpha
                 

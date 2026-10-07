@@ -21,11 +21,9 @@ extension ToolboxViewModel {
         @Published var selectedColor: Color = .black
         
         func selectColorHex(_ hex: String) {
-            print("log0222 selectColorHex \(hex)")
             /// Find the color wedge
             for (_, c) in colorWedges.enumerated() {
                 guard let colorHex = c.colorHex else { continue }
-                print("log0222 colorHex \(colorHex) - hex \(hex)")
                 if hex == colorHex {
                     /// Select it
                     select(.colors, slot: c.slot)

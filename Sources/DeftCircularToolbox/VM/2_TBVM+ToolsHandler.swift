@@ -65,7 +65,6 @@ extension ToolboxViewModel {
             
             if elements[index].isAction {
                 /// Do the action
-                print("log0223 action is \(String(describing: returningElement?.slot))")
                 return returningElement
             }
             
