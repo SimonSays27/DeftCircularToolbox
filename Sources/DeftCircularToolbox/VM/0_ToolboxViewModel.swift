@@ -13,6 +13,9 @@ public class ToolboxViewModel: ObservableObject {
         listenToEraserMode()
     }
     
+    /* Liquid Glass (iOS 26+): unselected tool backgrounds + mid circle become glass */
+    @Published public var usesGlass: Bool = false
+    
     /* UI Colors */
     @Published public var deskColors: (d: UIColor, bg: UIColor, fg: UIColor) = (#colorLiteral(red: 0.8374180198, green: 0.8374378085, blue: 0.8374271393, alpha: 1), #colorLiteral(red: 0.1298420429, green: 0.1298461258, blue: 0.1298439503, alpha: 1), #colorLiteral(red: 0.9999960065, green: 1, blue: 1, alpha: 1))
     

@@ -76,17 +76,18 @@ struct WedgeContainerView: View {
                         
                     } else {
                         
-                        WedgeShape(startAngle: angle1,
-                                   endAngle: angle2,
-                                   innerRadius: innerRadius,
-                                   outerRadius: outerRadius,
-                                   strokeWidth: 2)
-                        .fill(
-                            tappedTool == tool
-                            ? fgColor
-                            : (tool.isSelected ? fgColor : bgColor)
-                        )
-                        .stroke(bgColor, lineWidth: tool.isSelected ? 4: 0)
+                        let wedge = WedgeShape(startAngle: angle1,
+                                               endAngle: angle2,
+                                               innerRadius: innerRadius,
+                                               outerRadius: outerRadius,
+                                               strokeWidth: 2)
+                        let isFilled = tappedTool == tool || tool.isSelected
+                        let glass = vm.usesGlass && !isFilled
+                        wedge
+                        .fill(isFilled ? fgColor : (glass ? Color.clear : bgColor))
+                        .stroke(bgColor, lineWidth: (tool.isSelected && !vm.usesGlass) ? 4: 0)
+                        .contentShape(wedge)
+                        .toolboxGlass(glass, in: wedge)
                         .onTapGesture {
                             action(tool.id)
                             withAnimation {

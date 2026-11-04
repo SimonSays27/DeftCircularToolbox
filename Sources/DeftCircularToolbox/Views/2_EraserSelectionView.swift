@@ -18,13 +18,18 @@ struct EraserSelectionView: View {
     
     var body: some View {
         ZStack {
-            WedgeShape(startAngle: .degrees(-90),
-                       endAngle: .degrees(0),
-                       innerRadius: 20,
-                       outerRadius: 50,
-                       strokeWidth: 2)
-            .fill(selectedToolEraserMode == .pixel ? fgColor : bgColor)
-            .stroke(bgColor, lineWidth: selectedToolEraserMode == .pixel ? 4 : 0)
+            let wedge = WedgeShape(startAngle: .degrees(-90),
+                                   endAngle: .degrees(0),
+                                   innerRadius: 20,
+                                   outerRadius: 50,
+                                   strokeWidth: 2)
+            let selected = selectedToolEraserMode == .pixel
+            let glass = vm.usesGlass && !selected
+            wedge
+            .fill(selected ? fgColor : (glass ? Color.clear : bgColor))
+            .stroke(bgColor, lineWidth: (selected && !vm.usesGlass) ? 4 : 0)
+            .contentShape(wedge)
+            .toolboxGlass(glass, in: wedge)
             
             Text("Pixel")
                 .font(.footnote)
@@ -38,13 +43,18 @@ struct EraserSelectionView: View {
         }
 
         ZStack {
-            WedgeShape(startAngle: .degrees(0),
-                       endAngle: .degrees(90),
-                       innerRadius: 20,
-                       outerRadius: 50,
-                       strokeWidth: 2)
-            .fill(selectedToolEraserMode == .object ? fgColor : bgColor)
-            .stroke(bgColor, lineWidth: selectedToolEraserMode == .object ? 4 : 0)
+            let wedge = WedgeShape(startAngle: .degrees(0),
+                                   endAngle: .degrees(90),
+                                   innerRadius: 20,
+                                   outerRadius: 50,
+                                   strokeWidth: 2)
+            let selected = selectedToolEraserMode == .object
+            let glass = vm.usesGlass && !selected
+            wedge
+            .fill(selected ? fgColor : (glass ? Color.clear : bgColor))
+            .stroke(bgColor, lineWidth: (selected && !vm.usesGlass) ? 4 : 0)
+            .contentShape(wedge)
+            .toolboxGlass(glass, in: wedge)
             
             Text("Object")
                 .font(.footnote)

@@ -112,9 +112,11 @@ struct MidCircleView: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(Color(uiColor: vm.deskColors.bg))
+                .fill(vm.usesGlass ? Color.clear : Color(uiColor: vm.deskColors.bg))
                 .frame(width: 44, height: 44)
-                .shadow(radius: 3)
+                .shadow(radius: vm.usesGlass ? 0 : 3)
+                .contentShape(Circle())
+                .toolboxGlass(vm.usesGlass, in: Circle())
             
             /// Image
             if let img = vm.toolHandler.selectedTool?.image {
