@@ -2,7 +2,7 @@ import SwiftUI
 
 struct WedgeContainerView: View {
     
-    @StateObject var vm: ToolboxViewModel
+    @ObservedObject var vm: ToolboxViewModel
 
     let tools: [Tool]
     let startAngle: Angle
@@ -25,7 +25,7 @@ struct WedgeContainerView: View {
             
             ZStack {
                 
-                ForEach(Array(tools.enumerated()), id: \.element) { (index, tool) in
+                ForEach(Array(tools.enumerated()), id: \.element.slot) { (index, tool) in
                     
                     let angle1 = startAngle + Angle(degrees: angleStep * Double(index))
                     let angle2 = startAngle + Angle(degrees: angleStep * Double(index + 1))
@@ -82,12 +82,13 @@ struct WedgeContainerView: View {
                                                outerRadius: outerRadius,
                                                strokeWidth: 2)
                         let isFilled = tappedTool == tool || tool.isSelected
-                        let glass = vm.usesGlass && !isFilled
+                        /// Glass stays applied regardless of selection; the fill sits on top of it.
+                        /// Toggling glass per wedge rebuilds the glass layer and causes a flash.
                         wedge
-                        .fill(isFilled ? fgColor : (glass ? Color.clear : bgColor))
+                        .fill(isFilled ? fgColor : (vm.usesGlass ? Color.clear : bgColor))
                         .stroke(bgColor, lineWidth: (tool.isSelected && !vm.usesGlass) ? 4: 0)
                         .contentShape(wedge)
-                        .toolboxGlass(glass, in: wedge)
+                        .toolboxGlass(vm.usesGlass, in: wedge)
                         .onTapGesture {
                             action(tool.id)
                             withAnimation {
